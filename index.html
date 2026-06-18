@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaturaVet — Clínica veterinaria en tu ciudad</title>
+  <meta name="description" content="Clínica veterinaria con más de 10 años cuidando a tus mascotas con amor y profesionalismo. Consultas, vacunación, cirugía y más." />
+  <meta property="og:title" content="NaturaVet — Clínica veterinaria de confianza" />
+  <meta property="og:description" content="Cuidamos a tu mejor amigo con amor y dedicación." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #0F766E;
+      --primary-light: #14B8A6;
+      --primary-dark: #0B5E57;
+      --accent: #F97316;
+      --accent-hover: #EA580C;
+      --bg: #F8FAF5;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --text-body: #334155;
+      --text-muted: #94A3B8;
+      --border: #E2E8F0;
+      --shadow-sm: 0 1px 2px rgba(15,23,42,.06);
+      --shadow-md: 0 4px 16px rgba(15,23,42,.08);
+      --shadow-lg: 0 8px 40px rgba(15,23,42,.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: 'Inter', sans-serif;
+      --display: 'Playfair Display', serif;
+      --transition: 200ms cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font);
+      color: var(--text-body);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .icon { width: 24px; height: 24px; flex-shrink: 0; }
+    .icon-lg { width: 40px; height: 40px; }
+
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition);
+    }
+    .navbar.scrolled { box-shadow: var(--shadow-sm); }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a {
+      padding: 8px 18px;
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--text-body);
+      border-radius: 8px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-links a:hover { background: rgba(15,118,110,.06); color: var(--primary); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 8px 22px !important;
+      border-radius: 50px !important;
+      font-weight: 600;
+      margin-left: 6px;
+      box-shadow: 0 2px 12px rgba(249,115,22,.25);
+    }
+    .nav-cta:hover { background: var(--accent-hover) !important; }
+    .menu-toggle {
+      display: none; background: none; border: none; cursor: pointer;
+      padding: 8px; border-radius: 8px; color: var(--text);
+    }
+    .menu-toggle:hover { background: rgba(15,118,110,.06); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      position: relative;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hero-bg .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(248,250,245,.96) 0%, rgba(248,250,245,.8) 50%, rgba(248,250,245,.3) 100%);
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative; z-index: 1;
+      padding: 100px 24px 80px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(15,118,110,.08);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-body);
+      margin-bottom: 32px;
+      max-width: 460px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(249,115,22,.3);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--text);
+      font-weight: 500;
+      font-size: .9rem;
+      padding: 14px 20px;
+      border-radius: 50px;
+      transition: background var(--transition);
+    }
+    .btn-outline:hover { background: rgba(15,118,110,.06); }
+    .hero-image-wrap { position: relative; }
+    .hero-image-wrap img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+    .hero-image-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -14px; right: -14px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      z-index: -1;
+      opacity: .25;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 20px; left: -8px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hero-badge svg { color: var(--primary); }
+
+    .stats { padding: 0 0 80px; margin-top: -40px; position: relative; z-index: 2; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+    .stat-item {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .stat-item:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .stat-icon { color: var(--primary); margin-bottom: 10px; }
+    .stat-number {
+      font-family: var(--display);
+      font-size: 2rem;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: .8rem; color: var(--text-body); font-weight: 500; }
+
+    section { padding: 100px 0; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .section-tag::before {
+      content: '';
+      width: 24px; height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .section-sub {
+      color: var(--text-body);
+      max-width: 540px;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .servicio-card {
+      background: var(--card);
+      padding: 36px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .servicio-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .servicio-card:hover::before { opacity: 1; }
+    .servicio-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .servicio-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: rgba(15,118,110,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .servicio-icon svg { color: var(--primary); }
+    .servicio-card h3 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 600; color: var(--text); }
+    .servicio-card p { font-size: .875rem; color: var(--text-body); line-height: 1.65; }
+
+    #about { background: var(--card); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .about-image-wrap { position: relative; }
+    .about-image-wrap img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+    .about-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: -10px; left: -10px;
+      width: 40%; height: 40%;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      opacity: .2;
+      z-index: -1;
+    }
+    .about-list { display: flex; flex-direction: column; gap: 20px; }
+    .about-item {
+      display: flex;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+    .about-item:hover { background: rgba(15,118,110,.04); }
+    .about-item .icon-circle {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      border-radius: 50%;
+      background: rgba(15,118,110,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-item .icon-circle svg { color: var(--primary); }
+    .about-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .about-item p { font-size: .85rem; color: var(--text-body); line-height: 1.6; }
+
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .equipo-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 32px 16px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .equipo-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .equipo-card img {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      object-fit: cover;
+      border: 3px solid rgba(15,118,110,.12);
+    }
+    .equipo-card h4 { font-size: .95rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .equipo-card span { font-size: .8rem; color: var(--text-body); }
+    .equipo-social {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .equipo-social a {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: rgba(15,118,110,.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+    .equipo-social a:hover { background: var(--primary); color: #fff; }
+
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testimonio-card {
+      background: var(--card);
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow var(--transition);
+    }
+    .testimonio-card:hover { box-shadow: var(--shadow-md); }
+    .testimonio-card::before {
+      content: '\201C';
+      font-family: var(--display);
+      font-size: 4rem;
+      color: var(--primary);
+      position: absolute;
+      top: 4px; right: 20px;
+      line-height: 1;
+      opacity: .1;
+    }
+    .testimonio-stars { display: flex; gap: 2px; margin-bottom: 14px; }
+    .testimonio-stars svg { color: #F59E0B; }
+    .testimonio-card blockquote {
+      font-size: .9rem;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+    .testimonio-author { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .testimonio-author img {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .testimonio-author strong { font-size: .85rem; font-weight: 600; color: var(--text); display: block; }
+    .testimonio-author span { font-size: .8rem; color: var(--text-muted); }
+
+    #galeria { background: var(--card); }
+    .galeria-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .galeria-item {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), transform var(--transition);
+      position: relative;
+    }
+    .galeria-item:hover { box-shadow: var(--shadow-md); transform: scale(1.02); }
+    .galeria-item img { width: 100%; height: 100%; object-fit: cover; }
+    .galeria-item .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(15,118,110,.3), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .galeria-item:hover .overlay { opacity: 1; }
+
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: var(--radius);
+      padding: 60px 48px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -60%; right: -10%;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,.04);
+      border-radius: 50%;
+    }
+    .cta-banner h2 {
+      font-family: var(--display);
+      font-size: 2rem;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .cta-banner p {
+      opacity: .85;
+      margin-bottom: 28px;
+      font-size: 1rem;
+      position: relative;
+    }
+    .cta-banner .btn-primary {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    .cta-banner .btn-primary:hover { background: #f0f0f0; }
+
+    .faq-grid { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+    }
+    .faq-item:hover { box-shadow: var(--shadow-sm); }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font);
+      transition: background var(--transition);
+    }
+    .faq-question:hover { background: rgba(15,118,110,.02); }
+    .faq-question svg {
+      color: var(--primary);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-question svg { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease, padding .3s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 22px 18px;
+    }
+    .faq-answer p {
+      font-size: .875rem;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+
+    .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .contacto-info h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .contacto-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: .9rem;
+      color: var(--text-body);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+    .contacto-item:hover { background: rgba(15,118,110,.04); }
+    .contacto-item svg { color: var(--primary); }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 16px;
+      background: #25D366;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .9rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(37,211,102,.3);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .btn-whatsapp:hover { opacity: .88; transform: translateY(-2px); }
+    .btn-whatsapp svg { width: 22px; height: 22px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: .9rem;
+      background: var(--card);
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15,118,110,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-muted); }
+    .btn-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .btn-submit:hover { background: var(--accent-hover); }
+
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 48px 0 36px;
+      font-size: .85rem;
+    }
+    footer .logo { color: #fff; justify-content: center; margin-bottom: 10px; font-size: 1.1rem; }
+    footer a { color: rgba(255,255,255,.7); }
+    footer a:hover { color: #fff; }
+    footer .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    footer .social-links a {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+    footer .social-links a:hover { background: rgba(255,255,255,.12); }
+    footer p { font-size: .8rem; }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(37,211,102,.3);
+      z-index: 99;
+      border: none;
+      cursor: pointer;
+      animation: float-whatsapp 3s ease-in-out infinite;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .whatsapp-float:hover {
+      animation: none;
+      transform: scale(1.2);
+      box-shadow: 0 16px 48px rgba(37,211,102,.55);
+    }
+    .whatsapp-float svg { width: 28px; height: 28px; }
+    @keyframes float-whatsapp {
+      0%, 100% { transform: translateY(0); box-shadow: 0 4px 16px rgba(37,211,102,.3); }
+      40% { transform: translateY(-12px); box-shadow: 0 18px 36px rgba(37,211,102,.45); }
+      60% { transform: translateY(-8px); box-shadow: 0 12px 28px rgba(37,211,102,.38); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .hero-bg .overlay { background: linear-gradient(0deg,rgba(248,250,245,.97),rgba(248,250,245,.92)); }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links.active a:not(.nav-cta) { display: block; }
+      .nav-links.active {
+        position: absolute; top: 68px; left: 0; right: 0;
+        background: rgba(255,255,255,.96);
+        backdrop-filter: blur(14px);
+        border-radius: 0 0 16px 16px;
+        padding: 12px 16px 18px;
+        flex-direction: column; gap: 0;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.active a { padding: 12px 16px; }
+      .menu-toggle { display: flex; }
+      .hero .container { grid-template-columns: 1fr; gap: 32px; text-align: center; padding: 90px 24px 60px; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-badge { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 72px 0; }
+      .section-title { font-size: 1.8rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .contacto-grid { grid-template-columns: 1fr; gap: 32px; }
+      .equipo-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-banner { padding: 40px 24px; }
+      .cta-banner h2 { font-size: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; }
+      .stat-number { font-size: 1.5rem; }
+      .equipo-grid { grid-template-columns: repeat(2, 1fr); }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-title { font-size: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *:not(.whatsapp-float):not(.whatsapp-float *),
+      *::before:not(.whatsapp-float),
+      *::after:not(.whatsapp-float) { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="container">
+      <a href="#" class="logo">
+        <span class="logo-mark">
+          <img src="images/Logo.png" alt="NaturaVet" />
+        </span>
+        Natura<span>Vet</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto" class="nav-cta">Agendar cita</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80" alt="Veterinaria" loading="eager" />
+      <div class="overlay"></div>
+    </div>
+    <div class="container">
+      <div class="reveal">
+        <span class="hero-tag">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.5-2 2.5-4 2.5-6 0-2.8-2.2-5-5-5-1.5 0-3 .7-4 1.8C11.5 3.7 10 3 8.5 3 5.7 3 3.5 5.2 3.5 8c0 2 .9 3.9 2.3 5.5L12 21l4-6.5"/>
+          </svg>
+          Bienestar animal desde 2015
+        </span>
+        <h1>Cuidamos a tu <span>mejor amigo</span><br/>con amor y dedicación</h1>
+        <p>Clínica veterinaria integral con enfoque natural y cálido. Más de una década ofreciendo atención profesional y cariñosa para tus mascotas.</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-primary">
+            Agendar cita
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <a href="#servicios" class="btn-outline">Conocer servicios</a>
+        </div>
+      </div>
+      <div class="hero-image-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=700&q=80" alt="Perro feliz" loading="lazy" />
+        <div class="hero-badge">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Abierto hoy hasta 19:00
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Estadísticas">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="stat-number">5K+</div>
+          <div class="stat-label">Pacientes atendidos</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="stat-number">4</div>
+          <div class="stat-label">Especialistas</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Satisfacción</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <span class="section-tag reveal">Servicios</span>
+      <h2 class="section-title reveal">Todo lo que tu mascota necesita</h2>
+      <p class="section-sub reveal">Atención integral con un enfoque natural, respetuoso y basado en ciencia.</p>
+      <div class="servicios-grid">
+        <div class="servicio-card reveal">
+          <div class="servicio-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Consulta general</h3>
+          <p>Revisión completa, diagnóstico certero y plan de bienestar personalizado para cada mascota.</p>
+        </div>
+        <div class="servicio-card reveal">
+          <div class="servicio-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Vacunación</h3>
+          <p>Esquema completo de vacunación con marcas de calidad y seguimiento individualizado.</p>
+        </div>
+        <div class="servicio-card reveal">
+          <div class="servicio-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10"/><path d="M8 12h8"/><path d="M10 9h4"/></svg></div>
+          <h3>Baño & peluquería</h3>
+          <p>Productos hipoalergénicos y naturales. Corte, baño medicinal y cuidado de la piel.</p>
+        </div>
+        <div class="servicio-card reveal">
+          <div class="servicio-icon"><svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <h3>Cirugía</h3>
+          <p>Procedimientos seguros con quirófano equipado, anestesia monitoreada y recuperación guiada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80" alt="Mascota siendo atendida" loading="lazy" />
+        </div>
+        <div class="reveal">
+          <span class="section-tag">Por qué NaturaVet</span>
+          <h2 class="section-title">Médicos que entienden a tu compañero</h2>
+          <div class="about-list">
+            <div class="about-item">
+              <div class="icon-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div>
+                <h4>Atención personalizada</h4>
+                <p>Cada mascota es única. Diseñamos planes a su medida, no soluciones genéricas.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="icon-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div>
+                <h4>Enfoque preventivo</h4>
+                <p>Priorizamos la prevención y usamos métodos respetuosos con el organismo de tu mascota.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="icon-circle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+              <div>
+                <h4>Instalaciones modernas</h4>
+                <p>Equipo médico actualizado y un ambiente pensado para que tanto tú como tu mascota se sientan cómodos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipo">
+    <div class="container">
+      <span class="section-tag reveal">Equipo</span>
+      <h2 class="section-title reveal">Profesionales que aman lo que hacen</h2>
+      <p class="section-sub reveal">Conoce a nuestro equipo de veterinarios apasionados por el bienestar animal.</p>
+      <div class="equipo-grid">
+        <div class="equipo-card reveal">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=120&h=120&fit=crop&crop=face&q=80" alt="Dra. Laura Méndez" loading="lazy" />
+          <h4>Dra. Laura Méndez</h4>
+          <span>Directora Médica</span>
+          <div class="equipo-social">
+            <a href="#" aria-label="Twitter"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+          </div>
+        </div>
+        <div class="equipo-card reveal">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face&q=80" alt="Dr. Carlos Ruiz" loading="lazy" />
+          <h4>Dr. Carlos Ruiz</h4>
+          <span>Cirujano</span>
+          <div class="equipo-social">
+            <a href="#" aria-label="Twitter"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+          </div>
+        </div>
+        <div class="equipo-card reveal">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&h=120&fit=crop&crop=face&q=80" alt="Dra. Ana Torres" loading="lazy" />
+          <h4>Dra. Ana Torres</h4>
+          <span>Dermatóloga</span>
+          <div class="equipo-social">
+            <a href="#" aria-label="Twitter"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+          </div>
+        </div>
+        <div class="equipo-card reveal">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face&q=80" alt="Dr. Pablo Gil" loading="lazy" />
+          <h4>Dr. Pablo Gil</h4>
+          <span>Nutrición & bienestar</span>
+          <div class="equipo-social">
+            <a href="#" aria-label="Twitter"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonios">
+    <div class="container">
+      <span class="section-tag reveal">Testimonios</span>
+      <h2 class="section-title reveal">Lo que dicen nuestros clientes</h2>
+      <p class="section-sub reveal">La confianza de cientos de familias que confían en nosotros para cuidar a sus mascotas.</p>
+      <div class="testimonios-grid">
+        <div class="testimonio-card reveal">
+          <div class="testimonio-stars">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+          </div>
+          <blockquote>Desde que llevamos a Loki a NaturaVet, notamos un cambio increíble. El trato es espectacular y siempre nos explican todo con paciencia.</blockquote>
+          <div class="testimonio-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face&q=80" alt="María" loading="lazy" />
+            <div><strong>María G.</strong><span>— dueña de Loki</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card reveal">
+          <div class="testimonio-stars">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+          </div>
+          <blockquote>La mejor veterinaria a la que hemos ido. Usan productos naturales y se nota que les importa el bienestar de los animales.</blockquote>
+          <div class="testimonio-author">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face&q=80" alt="Andrés" loading="lazy" />
+            <div><strong>Andrés P.</strong><span>— dueño de Misi</span></div>
+          </div>
+        </div>
+        <div class="testimonio-card reveal">
+          <div class="testimonio-stars">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.5"/></svg>
+          </div>
+          <blockquote>Gracias a NaturaVet, Copito superó su problema de piel. Los recomiendo muchísimo, son unos ángeles.</blockquote>
+          <div class="testimonio-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face&q=80" alt="Valeria" loading="lazy" />
+            <div><strong>Valeria R.</strong><span>— dueña de Copito</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="container">
+      <span class="section-tag reveal">Galería</span>
+      <h2 class="section-title reveal">Momentos en NaturaVet</h2>
+      <p class="section-sub reveal">Algunos de los peludos que han pasado por nuestras manos y nos han robado el corazón.</p>
+      <div class="galeria-grid">
+        <div class="galeria-item reveal">
+          <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=400&h=400&fit=crop&q=80" alt="Perro" loading="lazy" />
+          <div class="overlay"></div>
+        </div>
+        <div class="galeria-item reveal">
+          <img src="images/GatoNaranja.png" alt="Gato naranja" loading="lazy" />
+          <div class="overlay"></div>
+        </div>
+        <div class="galeria-item reveal">
+          <img src="images/Gato.png" alt="Gato" loading="lazy" />
+          <div class="overlay"></div>
+        </div>
+        <div class="galeria-item reveal">
+          <img src="images/PerroNegro.png" alt="Perro negro" loading="lazy" />
+          <div class="overlay"></div>
+        </div>
+        <div class="galeria-item reveal">
+          <img src="images/Cachoro.png" alt="Cachorro" loading="lazy" />
+          <div class="overlay"></div>
+        </div>
+        <div class="galeria-item reveal">
+          <img src="images/Conejo.png" alt="Conejo" loading="lazy" />
+          <div class="overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container reveal">
+      <div class="cta-banner">
+        <h2>¿Listo para cuidar a tu mascota?</h2>
+        <p>Agenda una consulta hoy y recibe un 10% de descuento en tu primera visita.</p>
+        <a href="#contacto" class="btn-primary">
+          Agendar cita ahora
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <span class="section-tag reveal">FAQ</span>
+      <h2 class="section-title reveal">Preguntas frecuentes</h2>
+      <p class="section-sub reveal">Respuestas rápidas a las dudas más comunes de nuestros clientes.</p>
+      <div class="faq-grid">
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            ¿Necesito agendar una cita o aceptan sin cita?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>Recomendamos agendar cita para evitar esperas, pero aceptamos urgencias sin cita previa. Llámanos y te confirmamos disponibilidad.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            ¿Qué métodos de pago aceptan?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>Aceptamos efectivo, tarjetas de crédito/débito, transferencia bancaria y Mercado Pago.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            ¿Cuánto dura una consulta general?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>Una consulta general dura entre 20 y 40 minutos, dependiendo de la complejidad del caso y las necesidades de tu mascota.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            ¿Tienen servicio de emergencias 24/7?
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>Sí, contamos con atención de emergencias las 24 horas los 7 días de la semana. Llama a nuestro número de emergencias.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <span class="section-tag reveal">Contacto</span>
+      <h2 class="section-title reveal">Estamos aquí para ayudarte</h2>
+      <p class="section-sub reveal">Agenda una cita o escríbenos por WhatsApp. Te responderemos en minutos.</p>
+      <div class="contacto-grid">
+        <div class="contacto-info reveal">
+          <h3>Visítanos</h3>
+          <div class="contacto-item">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Av. Primavera 1243, Col. Centro
+          </div>
+          <div class="contacto-item">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +52 555 123 4567
+          </div>
+          <div class="contacto-item">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            hola@naturavet.mx
+          </div>
+          <div class="contacto-item">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Lun–Sáb 9:00–19:00
+          </div>
+          <button class="btn-whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Escríbenos por WhatsApp
+          </button>
+        </div>
+        <form class="reveal" aria-label="Formulario de contacto">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej: María García" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="maria@ejemplo.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+52 555 123 4567" />
+            </div>
+            <div class="form-group">
+              <label for="fecha">Fecha preferida</label>
+              <input type="date" id="fecha" name="fecha" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos cómo podemos ayudarte…" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="logo">
+        <span class="logo-mark">
+          <img src="images/Logo.png" alt="NaturaVet" />
+        </span>
+        Natura<span>Vet</span>
+      </div>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+      <p>&copy; 2026 <a href="#">NaturaVet</a> — Cuidado natural para tu mascota. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <a href="#" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Gracias por contactarnos. Te responderemos pronto.');
+      this.reset();
+    });
+
+    document.querySelectorAll('.btn-whatsapp, .whatsapp-float').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.open('https://wa.me/525551234567', '_blank');
+      });
+    });
+
+
+  </script>
+</body>
+</html>
